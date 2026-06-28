@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Banking Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🏦 MyBank</h2>
+
+        <ul>
+            <li>🏠 Dashboard</li>
+            <li>💳 Accounts</li>
+            <li>💸 Transfer</li>
+            <li>📜 Transactions</li>
+            <li>⚙️ Settings</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Navbar -->
+        <header class="navbar">
+            <h1>Online Banking Dashboard</h1>
+            <button id="themeBtn">🌙 Dark Mode</button>
+        </header>
+
+        <!-- Profile -->
+        <section class="profile-card">
+            <h2>Welcome, Happy 👋</h2>
+            <p><strong>Account Number:</strong> 1234567890</p>
+            <p><strong>Account Type:</strong> Savings</p>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary">
+
+            <div class="card">
+                <h3>Account Balance</h3>
+                <p>₹75,000</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Balance</h3>
+                <p>₹72,500</p>
+            </div>
+
+            <div class="card">
+                <h3>Reward Points</h3>
+                <p>1,250</p>
+            </div>
+
+        </section>
+
+        <!-- Welcome -->
+        <section class="content">
+            <h2>Welcome!</h2>
+            <p>Your banking dashboard is ready.</p>
+        </section>
+
+        <!-- Transactions -->
+        <section class="transactions">
+
+            <h2>Transaction History</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search transaction..."
+                onkeyup="searchTransactions()"
+            >
+
+            <table id="transactionTable">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>24 Jun</td>
+                        <td>Amazon Purchase</td>
+                        <td>-₹1250</td>
+                    </tr>
+
+                    <tr>
+                        <td>23 Jun</td>
+                        <td>Salary Credit</td>
+                        <td>+₹30000</td>
+                    </tr>
+
+                    <tr>
+                        <td>22 Jun</td>
+                        <td>Electricity Bill</td>
+                        <td>-₹2100</td>
+                    </tr>
+
+                    <tr>
+                        <td>21 Jun</td>
+                        <td>UPI Transfer</td>
+                        <td>-₹500</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Money Transfer -->
+        <section class="transfer">
+
+            <h2>Transfer Money</h2>
+
+            <form id="transferForm">
+
+                <input
+                    type="text"
+                    id="receiver"
+                    placeholder="Receiver Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount"
+                    required
+                >
+
+                <button type="submit">
+                    Send Money
+                </button>
+
+            </form>
+
+            <p id="transferMessage"></p>
+
+        </section>
+
+        <!-- Cards -->
+        <section class="cards">
+
+            <h2>My Cards</h2>
+
+            <div class="card-container">
+
+                <div class="bank-card debit">
+                    <h3>💳 Debit Card</h3>
+                    <p>**** **** **** 4589</p>
+                    <p>Card Holder: Happy</p>
+                    <p>Expiry: 12/29</p>
+                </div>
+
+                <div class="bank-card credit">
+                    <h3>💎 Credit Card</h3>
+                    <p>**** **** **** 8745</p>
+                    <p>Card Holder: Happy</p>
+                    <p>Expiry: 09/30</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+        <section class="analytics">
+
+            <h2>Income vs Expenses</h2>
+
+            <div class="chart-box">
+                <canvas id="financeChart"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
